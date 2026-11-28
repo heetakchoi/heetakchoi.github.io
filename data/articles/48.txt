@@ -1,5 +1,6 @@
 h2. 사이보그 달팽이
-h5. 15/03/2012
+h5. 2012.03.15
+tags. 생각
 
 <a href="http://scienceon.hani.co.kr/archives/27608">사이보그 된 달팽이, 전기를 생산하다</a>
 

@@ -1,5 +1,6 @@
 h2. Non Native English User (비 토착 영어 사용자)
-h5. 12/10/2025
+h5. 2025.10.12
+tags. 생각
 
 <a href="https://www.youtube.com/shorts/pNqLLoFC6z0">yank</a>
 이맥스에서 복사 붙여넣기는 M-x y 인데 y인 이유가 yank 의 약자이다.

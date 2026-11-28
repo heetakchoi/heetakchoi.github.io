@@ -307,6 +307,13 @@ a:hover {
     margin: 16px 0;
     font-size: 14px;
     color: var(--navigator-color);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.navigator .nav-next {
+    text-align: right;
 }
 
 .navigator a {
@@ -459,6 +466,28 @@ a:hover {
     padding-bottom: 12px;
 }
 
+/* ── 분류 태그 ── */
+.tag-nav {
+    margin: -18px 0 8px;
+    font-size: 14px;
+    color: var(--navigator-color);
+    line-height: 1.8;
+}
+.tag-nav strong {
+    color: var(--text-color);
+}
+.tags {
+    margin: -12px 0 20px;
+    font-size: 13px;
+}
+.tags a {
+    margin-right: 8px;
+    color: var(--navigator-color);
+}
+.tags a:hover {
+    color: var(--link-color);
+}
+
 /* ── 모바일 (600px 이하) ── */
 @media (max-width: 600px) {
     .header {
@@ -523,3 +552,13 @@ a:hover {
     transition: border-color 0.3s ease;
 }
 
+
+/* ── 첫 화면 '더 보기' 링크 ── */
+.more {
+    text-align: right;
+    font-size: 14px;
+    margin: -12px 0 24px;
+}
+.tag-nav-front {
+    margin: 0;
+}
