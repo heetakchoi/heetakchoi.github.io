@@ -7,6 +7,14 @@
   <language>ko-kr</language>
   <atom:link href="https://heetakchoi.github.io/feed.xml" rel="self" type="application/rss+xml" />
   <item>
+    <title>쓰임새 혹은 효용 아니면 유틸리티</title>
+    <link>https://heetakchoi.github.io/articles/article-94.html</link>
+    <guid>https://heetakchoi.github.io/articles/article-94.html</guid>
+    <description><![CDATA[쓰임새 혹은 효용 아니면 유틸리티 2026.11.29 #생각 방의 한 쪽 면을 차지하고 있는 책장과 책을 생각한다. 몇 번의 이사를 거치며 솎아내는 과정이 있었는데 여태 버티고 살아남은 책이라면 내 기준 양서 혹은 다시 읽을 만한 가치를 인정한 것이라 봐도 무방할...]]></description>
+    <pubDate>29 Nov 2026 00:00:00 +0900</pubDate>
+    <category>생각</category>
+  </item>
+  <item>
     <title>음악의 종말</title>
     <link>https://heetakchoi.github.io/articles/article-93.html</link>
     <guid>https://heetakchoi.github.io/articles/article-93.html</guid>
@@ -117,14 +125,6 @@
     <description><![CDATA[이건 정말 반박불가 2021.11.06 #생각 살아가면서 많은 이야기를 보고 듣고 또 말하지만, 돌이켜 생각하면 다 그렇고 그런 - 지나가면 잊혀질 것이 대부분이다. 그러나 아주 어쩌다 간혹, 두 번 세번 생각할 때 마다 참 그렇다 란 탄복이 나오는 말을 만날 때...]]></description>
     <pubDate>06 Nov 2021 00:00:00 +0900</pubDate>
     <category>생각</category>
-  </item>
-  <item>
-    <title>어쨌든 3일 연휴가 문제다.</title>
-    <link>https://heetakchoi.github.io/articles/article-79.html</link>
-    <guid>https://heetakchoi.github.io/articles/article-79.html</guid>
-    <description><![CDATA[어쨌든 3일 연휴가 문제다. 2021.10.09 #코드 개인 도메인을 2002년 부터 유지하고 있다. 그 동안 사이트를 서비스하는 시스템은 직접 만들고 있었고 java, c, python, perl를 차례로 구축한 언어는 바뀌었지만 데이터를 RDBMS에 저장하고 ...]]></description>
-    <pubDate>09 Oct 2021 00:00:00 +0900</pubDate>
-    <category>코드</category>
   </item>
 </channel>
 </rss>
