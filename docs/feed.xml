@@ -7,6 +7,14 @@
   <language>ko-kr</language>
   <atom:link href="https://heetakchoi.github.io/feed.xml" rel="self" type="application/rss+xml" />
   <item>
+    <title></title>
+    <link>https://heetakchoi.github.io/articles/article-95.html</link>
+    <guid>https://heetakchoi.github.io/articles/article-95.html</guid>
+    <description><![CDATA[h2. 2026.11.30 #생각]]></description>
+    <pubDate>30 Nov 2026 00:00:00 +0900</pubDate>
+    <category>생각</category>
+  </item>
+  <item>
     <title>쓰임새 혹은 효용 아니면 유틸리티</title>
     <link>https://heetakchoi.github.io/articles/article-94.html</link>
     <guid>https://heetakchoi.github.io/articles/article-94.html</guid>
@@ -117,14 +125,6 @@
     <description><![CDATA[사람은 얼마나 많은 클래식의 제목을 알아야 하는가? 2022.06.25 #책과 음악 고등학교 다닐 때 잠시 클래식 음악을 좀 들어봐야겠다는 생각에 도이치 그라모폰의 하얀색 음악 테이프들을 사 모으던 적이 있었다. 그때 기억으로는 하나에 2,500원 정도 했던 것 ...]]></description>
     <pubDate>25 Jun 2022 00:00:00 +0900</pubDate>
     <category>책과 음악</category>
-  </item>
-  <item>
-    <title>이건 정말 반박불가</title>
-    <link>https://heetakchoi.github.io/articles/article-80.html</link>
-    <guid>https://heetakchoi.github.io/articles/article-80.html</guid>
-    <description><![CDATA[이건 정말 반박불가 2021.11.06 #생각 살아가면서 많은 이야기를 보고 듣고 또 말하지만, 돌이켜 생각하면 다 그렇고 그런 - 지나가면 잊혀질 것이 대부분이다. 그러나 아주 어쩌다 간혹, 두 번 세번 생각할 때 마다 참 그렇다 란 탄복이 나오는 말을 만날 때...]]></description>
-    <pubDate>06 Nov 2021 00:00:00 +0900</pubDate>
-    <category>생각</category>
   </item>
 </channel>
 </rss>
