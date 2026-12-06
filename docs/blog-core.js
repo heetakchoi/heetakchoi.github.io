@@ -84,16 +84,21 @@ function initLightbox() {
   const lightboxClose = lightbox.querySelector(".lightbox-close");
 
   images.forEach(img => {
-    // 앵커 링크나 아이콘 성격의 미니 이미지가 아닐 경우에만 바인딩
-    if (img.width < 50 || img.height < 50) return;
+    const bind = () => {
+      // 앵커 링크나 아이콘 성격의 미니 이미지가 아닐 경우에만 바인딩
+      if (img.width < 50 || img.height < 50) return;
 
-    img.style.cursor = "zoom-in";
-    img.addEventListener("click", () => {
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt || "Expanded Image";
-      lightbox.classList.add("active");
-      document.body.style.overflow = "hidden"; // 배경 스크롤 차단
-    });
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || "Expanded Image";
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden"; // 배경 스크롤 차단
+      });
+    };
+    // 크기는 이미지가 로드된 뒤에야 알 수 있다. DOMContentLoaded 시점에는 아직 0 일 수 있다.
+    if (img.complete) bind();
+    else img.addEventListener("load", bind, { once: true });
   });
 
   const closeLightbox = () => {
