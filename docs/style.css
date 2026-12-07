@@ -220,7 +220,8 @@ a:hover {
 }
 
 /* ── 문단 ── */
-.article > div + div {
+.article > div + div,
+.book > div + div {
     margin-top: 24px;
     text-indent: 1em;
 }
@@ -228,7 +229,11 @@ a:hover {
 .article > div ul,
 .article > div ol,
 .article > div pre,
-.article > div blockquote {
+.article > div blockquote,
+.book > div ul,
+.book > div ol,
+.book > div pre,
+.book > div blockquote {
     text-indent: 0;
 }
 
