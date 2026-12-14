@@ -1,61 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
   <head>
-    <title>
-어-눌함 - 콩의 전설
-    </title>
-<script src="../script.js"></script>
-<script src="../blog-core.js"></script>
-<link rel="stylesheet" href="../style.css" />
-    <meta name="description" content="콩의 전설 2009.12.30 #코드 사내 라이브러리를 쓸 일이 있어 문서를 보다 main class 가 아닌 것은 모두 빈즈 란 이름을 붙인 것을 보았다. 삽질계에 빈즈 란 용어가 쓰이기 시작한 것은 모델 1 (이라 쓰고 JSP 에 다 때려 박는다 라고 읽는다)..." />
-    <meta property="og:title" content="어-눌함 - 콩의 전설" />
-    <meta property="og:description" content="콩의 전설 2009.12.30 #코드 사내 라이브러리를 쓸 일이 있어 문서를 보다 main class 가 아닌 것은 모두 빈즈 란 이름을 붙인 것을 보았다. 삽질계에 빈즈 란 용어가 쓰이기 시작한 것은 모델 1 (이라 쓰고 JSP 에 다 때려 박는다 라고 읽는다)..." />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>어눌함 - 콩의 전설</title>
+    <meta name="description" content="사내 라이브러리를 쓸 일이 있어 문서를 보다 main class 가 아닌 것은 모두 빈즈 란 이름을 붙인 것을 보았다. 삽질계에 빈즈 란 용어가 쓰이기 시작한 것은 모델 1 (이라 쓰고 JSP 에 다 때려 박는다 라고 읽는다) 방식에서 웹에서의 MVC, 일명 모델..." />
+    <meta property="og:title" content="어눌함 - 콩의 전설" />
+    <meta property="og:description" content="사내 라이브러리를 쓸 일이 있어 문서를 보다 main class 가 아닌 것은 모두 빈즈 란 이름을 붙인 것을 보았다. 삽질계에 빈즈 란 용어가 쓰이기 시작한 것은 모델 1 (이라 쓰고 JSP 에 다 때려 박는다 라고 읽는다) 방식에서 웹에서의 MVC, 일명 모델..." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://heetakchoi.github.io/articles/article-15.html" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta charset="UTF-8">
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../blog-core.js" defer></script>
+    <link rel="alternate" type="application/rss+xml" title="어눌함" href="../feed.xml" />
     <link rel="shortcut icon" href="/favicon.ico"/>
   </head>
   <body>
-    <div class="scroll-progress-container">
-      <div class="scroll-progress-bar" id="scrollProgress"></div>
-    </div>
-    <div class="header">
-      <h1>어-눌함</h1>
-      <ul>
-	<li>
-<a href="../index.html">Home</a>
-	</li>
-	<li>
-<a href="../articles/index.html">Articles</a>
-	</li>
-	<li>
-<a href="../books/index.html">Books</a>
-	</li>
-	<li>
-<a href="../sf.html">SF</a>
-	</li>
-	<li>
-<a href="../info.html">Info</a>
-	</li>
-	<li>
-	  <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle Dark Mode" title="다크 모드 토글">☀️</button>
-	</li>
-      </ul>
-    </div>
-    <div class="main">
-      <div class="navigator">
-<span class="nav-prev"><a href="article-14.html">&larr; 이전 글: 우연과 낚시</a></span>
-<span class="nav-next"><a href="article-16.html">다음 글: 신경쇠약 프로젝트 &rarr;</a></span>
-      </div>
-      <hr />
-      <div class="article">
-<div>
-  <h2>콩의 전설</h2>
-  <h5>2009.12.30</h5>
-<div class="tags"><a href="tag-code.html">#코드</a></div>
-
-</div>
+    <div class="page">
+      <header class="site row">
+        <a class="title" href="../index.html">어눌함</a>
+        <nav>
+          <a href="../index.html" aria-current="page">글</a>
+          <a href="../books/index.html">책</a>
+          <a href="../info.html">소개</a>
+          <button id="themeToggle" class="textbtn" type="button">어둡게</button>
+        </nav>
+      </header>
+      <main>
+<article>
+<header class="row sec art-head">
+  <div class="key"><time>2009.12.30</time><span class="tags"><a href="../index.html#code">코드</a></span></div>
+  <h1>콩의 전설</h1>
+</header>
+<div class="row">
+  <div class="key"></div>
+  <div class="prose">
 <div>
 사내 라이브러리를 쓸 일이 있어 문서를 보다 main class 가 아닌 것은 모두 빈즈 란 이름을 붙인 것을 보았다.
 </div>
@@ -82,23 +61,35 @@
 Beans 라는 이름을 쓰고 싶다면 최대한 (그 의도대로 쓰는 사람이 드물다 할지라도) 스펙에서 정의된 형식을 유지하는 것이 좋겠다.<br />
 비즈니스 로직과 뒤엉키는 것이 불가피하다면 그냥 Beans 라는 postfix 를 붙이지 말고 절약된 5자를 좀 더 친절한 클래스명으로 하는데 시간을 들이는 것이 정신 건강에 좋을 성싶다.
 </div>
-      </div>
-      <!-- Giscus Comments Widget -->
-      <div class="giscus-comments-container">
-        <div class="giscus"></div>
-      </div>
-      <hr />
-      <div class="navigator">
-<span class="nav-prev"><a href="article-14.html">&larr; 이전 글: 우연과 낚시</a></span>
-<span class="nav-next"><a href="article-16.html">다음 글: 신경쇠약 프로젝트 &rarr;</a></span>
-      </div>
-    </div>
-    <div class="footer">
-      
+
+  </div>
+</div>
+</article>
+<div class="end">
+<div class="row top sec">
+  <div class="key">댓글</div>
+  <div class="giscus"></div>
+</div>
+<div class="row sec">
+  <div class="key">이전 글</div>
+  <a href="article-14.html">우연과 낚시</a>
+</div>
+<div class="row sec">
+  <div class="key">다음 글</div>
+  <a href="article-16.html">신경쇠약 프로젝트</a>
+</div>
+
+</div>
+
+      </main>
+      <footer class="row sec foot">
+        <div class="key"></div>
+        <div><a href="../feed.xml">RSS</a><a href="https://github.com/heetakchoi">GitHub</a></div>
+      </footer>
     </div>
     <div id="lightbox" class="lightbox-overlay">
-      <button class="lightbox-close" id="lightboxClose">&times;</button>
-      <img class="lightbox-img" id="lightboxImg" src="" alt="Zoomed Image">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="닫기">&times;</button>
+      <img class="lightbox-img" id="lightboxImg" alt="">
     </div>
   </body>
 </html>

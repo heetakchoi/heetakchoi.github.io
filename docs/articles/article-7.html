@@ -1,61 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
   <head>
-    <title>
-어-눌함 - 자연스러움에 대하여
-    </title>
-<script src="../script.js"></script>
-<script src="../blog-core.js"></script>
-<link rel="stylesheet" href="../style.css" />
-    <meta name="description" content="자연스러움에 대하여 2009.09.26 #코드 하나의 프로그래밍 언어에 어느 정도 익숙해 지면 필요없이 번잡하다고 느껴지는 API 들이 눈에 거슬리기 마련이다. 그래서 특정한 작업을 수행하는데 있어 제공되는 API 들을 사용하여 일일히 나열하기보다 스스로 작성한 ..." />
-    <meta property="og:title" content="어-눌함 - 자연스러움에 대하여" />
-    <meta property="og:description" content="자연스러움에 대하여 2009.09.26 #코드 하나의 프로그래밍 언어에 어느 정도 익숙해 지면 필요없이 번잡하다고 느껴지는 API 들이 눈에 거슬리기 마련이다. 그래서 특정한 작업을 수행하는데 있어 제공되는 API 들을 사용하여 일일히 나열하기보다 스스로 작성한 ..." />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>어눌함 - 자연스러움에 대하여</title>
+    <meta name="description" content="하나의 프로그래밍 언어에 어느 정도 익숙해 지면 필요없이 번잡하다고 느껴지는 API 들이 눈에 거슬리기 마련이다. 그래서 특정한 작업을 수행하는데 있어 제공되는 API 들을 사용하여 일일히 나열하기보다 스스로 작성한 서브루틴들을 사용해 깔끔함을 추구하게 된다. 하..." />
+    <meta property="og:title" content="어눌함 - 자연스러움에 대하여" />
+    <meta property="og:description" content="하나의 프로그래밍 언어에 어느 정도 익숙해 지면 필요없이 번잡하다고 느껴지는 API 들이 눈에 거슬리기 마련이다. 그래서 특정한 작업을 수행하는데 있어 제공되는 API 들을 사용하여 일일히 나열하기보다 스스로 작성한 서브루틴들을 사용해 깔끔함을 추구하게 된다. 하..." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://heetakchoi.github.io/articles/article-7.html" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta charset="UTF-8">
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../blog-core.js" defer></script>
+    <link rel="alternate" type="application/rss+xml" title="어눌함" href="../feed.xml" />
     <link rel="shortcut icon" href="/favicon.ico"/>
   </head>
   <body>
-    <div class="scroll-progress-container">
-      <div class="scroll-progress-bar" id="scrollProgress"></div>
-    </div>
-    <div class="header">
-      <h1>어-눌함</h1>
-      <ul>
-	<li>
-<a href="../index.html">Home</a>
-	</li>
-	<li>
-<a href="../articles/index.html">Articles</a>
-	</li>
-	<li>
-<a href="../books/index.html">Books</a>
-	</li>
-	<li>
-<a href="../sf.html">SF</a>
-	</li>
-	<li>
-<a href="../info.html">Info</a>
-	</li>
-	<li>
-	  <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle Dark Mode" title="다크 모드 토글">☀️</button>
-	</li>
-      </ul>
-    </div>
-    <div class="main">
-      <div class="navigator">
-<span class="nav-prev"><a href="article-6.html">&larr; 이전 글: 개발자와 프로그래머</a></span>
-<span class="nav-next"><a href="article-8.html">다음 글: 나라고 특별한 건 없다. &rarr;</a></span>
-      </div>
-      <hr />
-      <div class="article">
-<div>
-  <h2>자연스러움에 대하여</h2>
-  <h5>2009.09.26</h5>
-<div class="tags"><a href="tag-code.html">#코드</a></div>
-
-</div>
+    <div class="page">
+      <header class="site row">
+        <a class="title" href="../index.html">어눌함</a>
+        <nav>
+          <a href="../index.html" aria-current="page">글</a>
+          <a href="../books/index.html">책</a>
+          <a href="../info.html">소개</a>
+          <button id="themeToggle" class="textbtn" type="button">어둡게</button>
+        </nav>
+      </header>
+      <main>
+<article>
+<header class="row sec art-head">
+  <div class="key"><time>2009.09.26</time><span class="tags"><a href="../index.html#code">코드</a></span></div>
+  <h1>자연스러움에 대하여</h1>
+</header>
+<div class="row">
+  <div class="key"></div>
+  <div class="prose">
 <div>
 하나의 프로그래밍 언어에 어느 정도 익숙해 지면 필요없이 번잡하다고 느껴지는 API 들이 눈에 거슬리기 마련이다. 그래서 특정한 작업을 수행하는데 있어 제공되는 API 들을 사용하여 일일히 나열하기보다 스스로 작성한 서브루틴들을 사용해 깔끔함을 추구하게 된다.<br />
 하지만 조금 더 경험을 쌓다 보면 결국 서브루틴으로 묶는 것으로는 한계에 부딛치는데, 대표적으로는 약간 다른 일들을 하는 여러 비슷한 서브루틴들을 만들어야 하는 상황이 닥치는 것이다.<br />
@@ -115,23 +94,35 @@ if factor_found then ... 를 보고 나서야 factor_found 가 boolean 값이구
 과연 그 어른스러운 알고리즘도 "자연" 스러울까?<br />
 굳이 소수 찾기 같은 오덕스러운 분야는 제외한다면, 일반적인 프로그래밍이 얼마나 "자연" 스러울지는 내가 아직 루비 경험이 일천하여 판단하기 어렵다.
 </div>
-      </div>
-      <!-- Giscus Comments Widget -->
-      <div class="giscus-comments-container">
-        <div class="giscus"></div>
-      </div>
-      <hr />
-      <div class="navigator">
-<span class="nav-prev"><a href="article-6.html">&larr; 이전 글: 개발자와 프로그래머</a></span>
-<span class="nav-next"><a href="article-8.html">다음 글: 나라고 특별한 건 없다. &rarr;</a></span>
-      </div>
-    </div>
-    <div class="footer">
-      
+
+  </div>
+</div>
+</article>
+<div class="end">
+<div class="row top sec">
+  <div class="key">댓글</div>
+  <div class="giscus"></div>
+</div>
+<div class="row sec">
+  <div class="key">이전 글</div>
+  <a href="article-6.html">개발자와 프로그래머</a>
+</div>
+<div class="row sec">
+  <div class="key">다음 글</div>
+  <a href="article-8.html">나라고 특별한 건 없다.</a>
+</div>
+
+</div>
+
+      </main>
+      <footer class="row sec foot">
+        <div class="key"></div>
+        <div><a href="../feed.xml">RSS</a><a href="https://github.com/heetakchoi">GitHub</a></div>
+      </footer>
     </div>
     <div id="lightbox" class="lightbox-overlay">
-      <button class="lightbox-close" id="lightboxClose">&times;</button>
-      <img class="lightbox-img" id="lightboxImg" src="" alt="Zoomed Image">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="닫기">&times;</button>
+      <img class="lightbox-img" id="lightboxImg" alt="">
     </div>
   </body>
 </html>

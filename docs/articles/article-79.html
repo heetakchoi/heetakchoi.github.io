@@ -1,61 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
   <head>
-    <title>
-어-눌함 - 어쨌든 3일 연휴가 문제다.
-    </title>
-<script src="../script.js"></script>
-<script src="../blog-core.js"></script>
-<link rel="stylesheet" href="../style.css" />
-    <meta name="description" content="어쨌든 3일 연휴가 문제다. 2021.10.09 #코드 개인 도메인을 2002년 부터 유지하고 있다. 그 동안 사이트를 서비스하는 시스템은 직접 만들고 있었고 java, c, python, perl를 차례로 구축한 언어는 바뀌었지만 데이터를 RDBMS에 저장하고 ..." />
-    <meta property="og:title" content="어-눌함 - 어쨌든 3일 연휴가 문제다." />
-    <meta property="og:description" content="어쨌든 3일 연휴가 문제다. 2021.10.09 #코드 개인 도메인을 2002년 부터 유지하고 있다. 그 동안 사이트를 서비스하는 시스템은 직접 만들고 있었고 java, c, python, perl를 차례로 구축한 언어는 바뀌었지만 데이터를 RDBMS에 저장하고 ..." />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>어눌함 - 어쨌든 3일 연휴가 문제다.</title>
+    <meta name="description" content="개인 도메인을 2002년 부터 유지하고 있다. 그 동안 사이트를 서비스하는 시스템은 직접 만들고 있었고 java, c, python, perl를 차례로 구축한 언어는 바뀌었지만 데이터를 RDBMS에 저장하고 동적 컨텐츠를 cgi 등으로 만드는 큰 틀에서는 동일한 ..." />
+    <meta property="og:title" content="어눌함 - 어쨌든 3일 연휴가 문제다." />
+    <meta property="og:description" content="개인 도메인을 2002년 부터 유지하고 있다. 그 동안 사이트를 서비스하는 시스템은 직접 만들고 있었고 java, c, python, perl를 차례로 구축한 언어는 바뀌었지만 데이터를 RDBMS에 저장하고 동적 컨텐츠를 cgi 등으로 만드는 큰 틀에서는 동일한 ..." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://heetakchoi.github.io/articles/article-79.html" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta charset="UTF-8">
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../blog-core.js" defer></script>
+    <link rel="alternate" type="application/rss+xml" title="어눌함" href="../feed.xml" />
     <link rel="shortcut icon" href="/favicon.ico"/>
   </head>
   <body>
-    <div class="scroll-progress-container">
-      <div class="scroll-progress-bar" id="scrollProgress"></div>
-    </div>
-    <div class="header">
-      <h1>어-눌함</h1>
-      <ul>
-	<li>
-<a href="../index.html">Home</a>
-	</li>
-	<li>
-<a href="../articles/index.html">Articles</a>
-	</li>
-	<li>
-<a href="../books/index.html">Books</a>
-	</li>
-	<li>
-<a href="../sf.html">SF</a>
-	</li>
-	<li>
-<a href="../info.html">Info</a>
-	</li>
-	<li>
-	  <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle Dark Mode" title="다크 모드 토글">☀️</button>
-	</li>
-      </ul>
-    </div>
-    <div class="main">
-      <div class="navigator">
-<span class="nav-prev"><a href="article-78.html">&larr; 이전 글: 내 눈의 들보는 보이지 않는다</a></span>
-<span class="nav-next"><a href="article-80.html">다음 글: 이건 정말 반박불가 &rarr;</a></span>
-      </div>
-      <hr />
-      <div class="article">
-<div>
-  <h2>어쨌든 3일 연휴가 문제다.</h2>
-  <h5>2021.10.09</h5>
-<div class="tags"><a href="tag-code.html">#코드</a></div>
-
-</div>
+    <div class="page">
+      <header class="site row">
+        <a class="title" href="../index.html">어눌함</a>
+        <nav>
+          <a href="../index.html" aria-current="page">글</a>
+          <a href="../books/index.html">책</a>
+          <a href="../info.html">소개</a>
+          <button id="themeToggle" class="textbtn" type="button">어둡게</button>
+        </nav>
+      </header>
+      <main>
+<article>
+<header class="row sec art-head">
+  <div class="key"><time>2021.10.09</time><span class="tags"><a href="../index.html#code">코드</a></span></div>
+  <h1>어쨌든 3일 연휴가 문제다.</h1>
+</header>
+<div class="row">
+  <div class="key"></div>
+  <div class="prose">
 <div>
 개인 도메인을 2002년 부터 유지하고 있다. 그 동안 사이트를 서비스하는 시스템은 직접 만들고 있었고 java, c, python, perl를 차례로 구축한 언어는 바뀌었지만 데이터를 RDBMS에 저장하고 동적 컨텐츠를 cgi 등으로 만드는 큰 틀에서는 동일한 방식을 유지해 왔다. <span class="x">20년이나!</span><br />
 작년부터인가 대부분의 브라우저들이 HTTPS 가 아닌 연결에는 보안 경고를 띄우기 시작했다. 그러다 보니 SSL 인증서가 없는 endofhope.com 도<br />
@@ -122,23 +101,35 @@ h3. &lt;a href="https://github.com/heetakchoi/volken"&gt;Volken library&lt;/a&gt
 <div>
 원래 처음에 계획을 세워 진행한 것이 아니라 일단 시작하고 결과가 나올 때 까지 밀어붙인 터라 어처구니 없는 시행착오도 꽤나 있었다. github page 에 이전하면 https 가 되리라 생각하고 시작했는데 이것 부터 오산이었다. endofhope.com 도메인으로 접근한 사람은 여전히 HTTP 만 되는 것이 당연한데 이걸 다 옮겨 놓고서야 깨달았다. 그렇다고 도로 없던 일로 덮을 수는 없는 법 <span class="x">그때 이미 쓸데없이 발빠르게 웹 호스팅 계약은 종료를 시키기도 했고</span> 도메인을 샀던 업체에서 제공하는 서비스 중 하나인 마이크로 사이트에 잠시 github page로 가는 통로만 살려 놓았다.
 </div>
-      </div>
-      <!-- Giscus Comments Widget -->
-      <div class="giscus-comments-container">
-        <div class="giscus"></div>
-      </div>
-      <hr />
-      <div class="navigator">
-<span class="nav-prev"><a href="article-78.html">&larr; 이전 글: 내 눈의 들보는 보이지 않는다</a></span>
-<span class="nav-next"><a href="article-80.html">다음 글: 이건 정말 반박불가 &rarr;</a></span>
-      </div>
-    </div>
-    <div class="footer">
-      
+
+  </div>
+</div>
+</article>
+<div class="end">
+<div class="row top sec">
+  <div class="key">댓글</div>
+  <div class="giscus"></div>
+</div>
+<div class="row sec">
+  <div class="key">이전 글</div>
+  <a href="article-78.html">내 눈의 들보는 보이지 않는다</a>
+</div>
+<div class="row sec">
+  <div class="key">다음 글</div>
+  <a href="article-80.html">이건 정말 반박불가</a>
+</div>
+
+</div>
+
+      </main>
+      <footer class="row sec foot">
+        <div class="key"></div>
+        <div><a href="../feed.xml">RSS</a><a href="https://github.com/heetakchoi">GitHub</a></div>
+      </footer>
     </div>
     <div id="lightbox" class="lightbox-overlay">
-      <button class="lightbox-close" id="lightboxClose">&times;</button>
-      <img class="lightbox-img" id="lightboxImg" src="" alt="Zoomed Image">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="닫기">&times;</button>
+      <img class="lightbox-img" id="lightboxImg" alt="">
     </div>
   </body>
 </html>

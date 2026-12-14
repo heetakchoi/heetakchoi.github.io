@@ -1,53 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
   <head>
-    <title>
-      ____TITLE____
-    </title>
-    ____SCRIPT____
-    ____STYLESHEET____
-    ____METATAGS____
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="UTF-8">
-    ____MATHJAX____
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>____TITLE____</title>
+____METATAGS____
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="____ROOT____style.css" />
+    <script src="____ROOT____blog-core.js" defer></script>
+____MATHJAX____    <link rel="alternate" type="application/rss+xml" title="____SITENAME____" href="____ROOT____feed.xml" />
     <link rel="shortcut icon" href="/favicon.ico"/>
   </head>
   <body>
-    <div class="scroll-progress-container">
-      <div class="scroll-progress-bar" id="scrollProgress"></div>
-    </div>
-    <div class="header">
-      <h1>어-눌함</h1>
-      <ul>
-	<li>
-	  ____MENUINDEX____
-	</li>
-	<li>
-	  ____MENUARTICLE____
-	</li>
-	<li>
-	  ____MENUBOOK____
-	</li>
-	<li>
-	  ____MENUSF____
-	</li>
-	<li>
-	  ____MENUINFO____
-	</li>
-	<li>
-	  <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle Dark Mode" title="다크 모드 토글">☀️</button>
-	</li>
-      </ul>
-    </div>
-    <div class="main">
-      ____MAIN____
-    </div>
-    <div class="footer">
-      
+    <div class="page">
+      <header class="site row">
+        <a class="title" href="____ROOT____index.html">____SITENAME____</a>
+        <nav>
+____NAV____
+          <button id="themeToggle" class="textbtn" type="button">어둡게</button>
+        </nav>
+      </header>
+      <main>
+____MAIN____
+      </main>
+      <footer class="row sec foot">
+        <div class="key"></div>
+        <div><a href="____ROOT____feed.xml">RSS</a><a href="https://github.com/heetakchoi">GitHub</a></div>
+      </footer>
     </div>
     <div id="lightbox" class="lightbox-overlay">
-      <button class="lightbox-close" id="lightboxClose">&times;</button>
-      <img class="lightbox-img" id="lightboxImg" src="" alt="Zoomed Image">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="닫기">&times;</button>
+      <img class="lightbox-img" id="lightboxImg" alt="">
     </div>
   </body>
 </html>

@@ -1,193 +1,179 @@
-document.addEventListener("DOMContentLoaded", () => {
-  initDarkMode();
-  initScrollProgress();
-  initLightbox();
-  initCodeCopyButtons();
-  initGiscusComments(); // Giscus 댓글 마운트 기동
-});
+// template/base.html 이 defer 로 불러온다. 문서를 다 읽은 뒤에 실행된다.
+initTheme();
+initTagFilter();
+initLightbox();
+initCodeCopyButtons();
+initGiscusComments();
 
-// ── 다크 모드 제어 ──
-function initDarkMode() {
-  const toggleBtn = document.getElementById("darkModeToggle");
+// ── 밝게/어둡게 ──
+// 사용자가 고른 값은 html 의 data-theme 과 localStorage("theme")에 둔다. 없으면 시스템 설정을 따른다.
+// 첫 화면이 번쩍이지 않도록 data-theme 은 base.html 의 head 에서 먼저 붙인다.
+function isDarkTheme() {
+  const forced = document.documentElement.getAttribute("data-theme");
+  if (forced) return forced === "dark";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function initTheme() {
+  const toggleBtn = document.getElementById("themeToggle");
   if (!toggleBtn) return;
 
-  const currentTheme = localStorage.getItem("theme");
-  const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  // 단추에는 누르면 바뀔 쪽을 적는다.
+  const label = () => {
+    toggleBtn.textContent = isDarkTheme() ? "밝게" : "어둡게";
+  };
+  label();
 
-  // 초기 테마 설정 적용
-  if (currentTheme === "dark" || (!currentTheme && systemPrefersDark)) {
-    document.body.classList.add("dark-mode");
-    document.body.classList.remove("light-mode");
-    toggleBtn.textContent = "🌙";
-  } else {
-    document.body.classList.add("light-mode");
-    document.body.classList.remove("dark-mode");
-    toggleBtn.textContent = "☀️";
-  }
-
-  // 토글 버튼 클릭 이벤트
   toggleBtn.addEventListener("click", () => {
-    if (document.body.classList.contains("dark-mode")) {
-      document.body.classList.remove("dark-mode");
-      document.body.classList.add("light-mode");
-      toggleBtn.textContent = "☀️";
-      localStorage.setItem("theme", "light");
-      updateGiscusTheme("light"); // 실시간 Giscus 댓글 테마 갱신
-    } else {
-      document.body.classList.remove("light-mode");
-      document.body.classList.add("dark-mode");
-      toggleBtn.textContent = "🌙";
-      localStorage.setItem("theme", "dark");
-      updateGiscusTheme("dark"); // 실시간 Giscus 댓글 테마 갱신
+    const next = isDarkTheme() ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {
+      // 저장이 막힌 환경에서는 이번 화면에만 적용된다.
     }
+    label();
+    updateGiscusTheme();
   });
 
-  // 시스템 테마 변경 실시간 반영 (사용자가 수동 설정을 안 한 경우만)
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-    if (!localStorage.getItem("theme")) {
-      if (e.matches) {
-        document.body.classList.add("dark-mode");
-        document.body.classList.remove("light-mode");
-        toggleBtn.textContent = "🌙";
-        updateGiscusTheme("dark");
-      } else {
-        document.body.classList.add("light-mode");
-        document.body.classList.remove("dark-mode");
-        toggleBtn.textContent = "☀️";
-        updateGiscusTheme("light");
-      }
-    }
+  // 시스템 설정이 바뀌면 따라간다. 직접 고른 값이 있으면 화면은 그대로다.
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    label();
+    updateGiscusTheme();
   });
 }
 
-// ── 스크롤 진행 바 ──
-function initScrollProgress() {
-  const progressBar = document.getElementById("scrollProgress");
-  if (!progressBar) return;
+// ── 차례의 분류 거르기 ──
+// 주소의 #essay 같은 해시가 곧 고른 분류다. 해시가 없거나 모르는 값이면 전체를 보여준다.
+function initTagFilter() {
+  const filter = document.querySelector(".filter");
+  if (!filter) return;
+  const links = filter.querySelectorAll("a[data-tag]");
+  const years = document.querySelectorAll(".year");
 
-  window.addEventListener("scroll", () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrollPercentage = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-    progressBar.style.width = scrollPercentage + "%";
-  });
+  const apply = () => {
+    const wanted = decodeURIComponent(location.hash.slice(1));
+    const known = Array.from(links).some((a) => a.dataset.tag === wanted);
+    const tag = known ? wanted : "";
+
+    links.forEach((a) => {
+      if (a.dataset.tag === tag) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    years.forEach((section) => {
+      let shown = 0;
+      section.querySelectorAll("li").forEach((li) => {
+        const hit = !tag || li.dataset.tags.split(" ").includes(tag);
+        li.hidden = !hit;
+        if (hit) shown++;
+      });
+      section.hidden = shown === 0;
+    });
+  };
+
+  window.addEventListener("hashchange", apply);
+  apply();
 }
 
-// ── 이미지 라이트박스 (모달 확대) ──
+// ── 이미지 확대 ──
 function initLightbox() {
-  const images = document.querySelectorAll(".main img");
+  const images = document.querySelectorAll("main img");
   const lightbox = document.getElementById("lightbox");
   if (!lightbox || images.length === 0) return;
 
-  // 모달 내부 에셋 바인딩
   const lightboxImg = lightbox.querySelector(".lightbox-img");
   const lightboxClose = lightbox.querySelector(".lightbox-close");
 
-  images.forEach(img => {
+  images.forEach((img) => {
     const bind = () => {
-      // 앵커 링크나 아이콘 성격의 미니 이미지가 아닐 경우에만 바인딩
+      // 아이콘처럼 아주 작은 이미지는 확대하지 않는다.
       if (img.width < 50 || img.height < 50) return;
 
       img.style.cursor = "zoom-in";
       img.addEventListener("click", () => {
         lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt || "Expanded Image";
+        lightboxImg.alt = img.alt;
         lightbox.classList.add("active");
         document.body.style.overflow = "hidden"; // 배경 스크롤 차단
       });
     };
-    // 크기는 이미지가 로드된 뒤에야 알 수 있다. DOMContentLoaded 시점에는 아직 0 일 수 있다.
+    // 크기는 이미지가 로드된 뒤에야 알 수 있다.
     if (img.complete) bind();
     else img.addEventListener("load", bind, { once: true });
   });
 
   const closeLightbox = () => {
     lightbox.classList.remove("active");
-    document.body.style.overflow = ""; // 배경 스크롤 복원
-    setTimeout(() => {
-      lightboxImg.src = ""; // 이미지 캐시 초기화
-    }, 300);
+    document.body.style.overflow = "";
+    setTimeout(() => lightboxImg.removeAttribute("src"), 200);
   };
 
-  // 닫기 클릭 바인딩
   lightboxClose.addEventListener("click", closeLightbox);
   lightbox.addEventListener("click", (e) => {
-    // 확대 이미지 영역 자체가 아닌 바깥 레이어를 클릭했을 때 닫기
-    if (e.target === lightbox || e.target.classList.contains("lightbox-overlay-wrapper")) {
-      closeLightbox();
-    }
+    // 확대된 이미지가 아니라 바깥을 눌렀을 때만 닫는다.
+    if (e.target === lightbox) closeLightbox();
   });
-
-  // ESC 키 바인딩
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && lightbox.classList.contains("active")) {
-      closeLightbox();
-    }
+    if (e.key === "Escape" && lightbox.classList.contains("active")) closeLightbox();
   });
 }
 
-// ── 코드 블록 "복사" 버튼 동적 생성 ──
+// ── 코드 블록 "복사" 단추 ──
 function initCodeCopyButtons() {
-  const codeBlocks = document.querySelectorAll(".article pre, .book pre");
-
-  codeBlocks.forEach(pre => {
-    // 이미 래퍼가 씌워져 있다면 중복 생성 방지
-    if (pre.parentElement.classList.contains("code-block-wrapper")) return;
-
-    // 래퍼 생성 및 구조 재정렬
+  document.querySelectorAll(".prose pre").forEach((pre) => {
     const wrapper = document.createElement("div");
     wrapper.className = "code-block-wrapper";
     pre.parentNode.insertBefore(wrapper, pre);
     wrapper.appendChild(pre);
 
-    // 복사 버튼 동적 주입
     const copyBtn = document.createElement("button");
-    copyBtn.className = "copy-button";
-    copyBtn.textContent = "Copy";
+    copyBtn.className = "copy-button textbtn";
     copyBtn.type = "button";
+    copyBtn.textContent = "복사";
     wrapper.appendChild(copyBtn);
 
-    // 클릭 리스너 연동
-    copyBtn.addEventListener("click", () => {
-      const codeText = pre.textContent;
-      navigator.clipboard.writeText(codeText).then(() => {
-        copyBtn.textContent = "Copied!";
-        copyBtn.classList.add("copied");
+    const flash = (text, copied) => {
+      copyBtn.textContent = text;
+      copyBtn.classList.toggle("copied", copied);
+      setTimeout(() => {
+        copyBtn.textContent = "복사";
+        copyBtn.classList.remove("copied");
+      }, 2000);
+    };
 
-        setTimeout(() => {
-          copyBtn.textContent = "Copy";
-          copyBtn.classList.remove("copied");
-        }, 2000);
-      }).catch(err => {
-        console.error("복사 실패: ", err);
-        copyBtn.textContent = "Error";
-        setTimeout(() => {
-          copyBtn.textContent = "Copy";
-        }, 2000);
-      });
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(pre.textContent).then(
+        () => flash("복사됨", true),
+        (err) => {
+          console.error("복사 실패: ", err);
+          flash("실패", false);
+        }
+      );
     });
   });
 }
 
-// ── Giscus 댓글 동적 주입 및 실시간 다크모드 싱크 ──
+// ── Giscus 댓글 ──
+function giscusTheme() {
+  return isDarkTheme() ? "noborder_dark" : "light";
+}
+
 function initGiscusComments() {
   const container = document.querySelector(".giscus");
   if (!container) return;
 
-  const currentTheme = document.body.classList.contains("dark-mode") ? "noborder_dark" : "light";
-
   const giscusScript = document.createElement("script");
   giscusScript.src = "https://giscus.app/client.js";
   giscusScript.setAttribute("data-repo", "heetakchoi/heetakchoi.github.io");
-  giscusScript.setAttribute("data-repo-id", "MDEwOlJlcG9zaXRvcnkxODM1NjEwNg=="); // 임의의 repo ID를 적어두되, 사용자가 discussions를 활성화하면 바로 적용됩니다.
+  giscusScript.setAttribute("data-repo-id", "MDEwOlJlcG9zaXRvcnkxODM1NjEwNg==");
   giscusScript.setAttribute("data-category", "Announcements");
-  giscusScript.setAttribute("data-category-id", "DIC_kwDOARgXis4B_RFB"); // 임의의 category ID
+  giscusScript.setAttribute("data-category-id", "DIC_kwDOARgXis4B_RFB");
   giscusScript.setAttribute("data-mapping", "pathname");
   giscusScript.setAttribute("data-strict", "0");
   giscusScript.setAttribute("data-reactions-enabled", "1");
   giscusScript.setAttribute("data-emit-metadata", "0");
   giscusScript.setAttribute("data-input-position", "bottom");
-  giscusScript.setAttribute("data-theme", giscusThemeMapping(currentTheme));
+  giscusScript.setAttribute("data-theme", giscusTheme());
   giscusScript.setAttribute("data-lang", "ko");
   giscusScript.setAttribute("crossorigin", "anonymous");
   giscusScript.async = true;
@@ -195,19 +181,9 @@ function initGiscusComments() {
   container.appendChild(giscusScript);
 }
 
-// Giscus 테마 세부 매핑 헬퍼
-function giscusThemeMapping(theme) {
-  return theme === "dark" || theme === "noborder_dark" ? "noborder_dark" : "light";
-}
-
-// 실시간 테마 토글 메시지 전달 (화면 무리프레시 갱신)
-function updateGiscusTheme(theme) {
+// 밝게/어둡게를 바꾸면 이미 떠 있는 댓글 창에도 알린다.
+function updateGiscusTheme() {
   const iframe = document.querySelector("iframe.giscus-frame");
   if (!iframe) return;
-
-  const giscusTheme = giscusThemeMapping(theme);
-  iframe.contentWindow.postMessage(
-    { giscus: { setConfig: { theme: giscusTheme } } },
-    "https://giscus.app"
-  );
+  iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, "https://giscus.app");
 }

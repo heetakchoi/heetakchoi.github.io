@@ -1,61 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
   <head>
-    <title>
-어-눌함 - 움직이는가 움직이지 않는가
-    </title>
-<script src="../script.js"></script>
-<script src="../blog-core.js"></script>
-<link rel="stylesheet" href="../style.css" />
-    <meta name="description" content="움직이는가 움직이지 않는가 2020.10.28 #코드 20년 전에, 아니 그렇게 까지는 오래 된 것 같지는 않고 아마도 한 17년 정도 전에 은행 계정계 시스템을 유닉스 환경에서 다시 구축하는 프로젝트에 참여했었다. 그때는 소위 Mission critical 한 ..." />
-    <meta property="og:title" content="어-눌함 - 움직이는가 움직이지 않는가" />
-    <meta property="og:description" content="움직이는가 움직이지 않는가 2020.10.28 #코드 20년 전에, 아니 그렇게 까지는 오래 된 것 같지는 않고 아마도 한 17년 정도 전에 은행 계정계 시스템을 유닉스 환경에서 다시 구축하는 프로젝트에 참여했었다. 그때는 소위 Mission critical 한 ..." />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>어눌함 - 움직이는가 움직이지 않는가</title>
+    <meta name="description" content="20년 전에, 아니 그렇게 까지는 오래 된 것 같지는 않고 아마도 한 17년 정도 전에 은행 계정계 시스템을 유닉스 환경에서 다시 구축하는 프로젝트에 참여했었다. 그때는 소위 Mission critical 한 시스템은 IBM 메인 프레임을 쓰는 것이 당연한 시절이..." />
+    <meta property="og:title" content="어눌함 - 움직이는가 움직이지 않는가" />
+    <meta property="og:description" content="20년 전에, 아니 그렇게 까지는 오래 된 것 같지는 않고 아마도 한 17년 정도 전에 은행 계정계 시스템을 유닉스 환경에서 다시 구축하는 프로젝트에 참여했었다. 그때는 소위 Mission critical 한 시스템은 IBM 메인 프레임을 쓰는 것이 당연한 시절이..." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://heetakchoi.github.io/articles/article-76.html" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta charset="UTF-8">
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../blog-core.js" defer></script>
+    <link rel="alternate" type="application/rss+xml" title="어눌함" href="../feed.xml" />
     <link rel="shortcut icon" href="/favicon.ico"/>
   </head>
   <body>
-    <div class="scroll-progress-container">
-      <div class="scroll-progress-bar" id="scrollProgress"></div>
-    </div>
-    <div class="header">
-      <h1>어-눌함</h1>
-      <ul>
-	<li>
-<a href="../index.html">Home</a>
-	</li>
-	<li>
-<a href="../articles/index.html">Articles</a>
-	</li>
-	<li>
-<a href="../books/index.html">Books</a>
-	</li>
-	<li>
-<a href="../sf.html">SF</a>
-	</li>
-	<li>
-<a href="../info.html">Info</a>
-	</li>
-	<li>
-	  <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle Dark Mode" title="다크 모드 토글">☀️</button>
-	</li>
-      </ul>
-    </div>
-    <div class="main">
-      <div class="navigator">
-<span class="nav-prev"><a href="article-75.html">&larr; 이전 글: 누구든 마음 한 편엔 '은전 한 닢'을 가지고 싶은 법이다.</a></span>
-<span class="nav-next"><a href="article-77.html">다음 글: 소리로 사람을 즐겁게 하는 것은 &rarr;</a></span>
-      </div>
-      <hr />
-      <div class="article">
-<div>
-  <h2>움직이는가 움직이지 않는가</h2>
-  <h5>2020.10.28</h5>
-<div class="tags"><a href="tag-code.html">#코드</a></div>
-
-</div>
+    <div class="page">
+      <header class="site row">
+        <a class="title" href="../index.html">어눌함</a>
+        <nav>
+          <a href="../index.html" aria-current="page">글</a>
+          <a href="../books/index.html">책</a>
+          <a href="../info.html">소개</a>
+          <button id="themeToggle" class="textbtn" type="button">어둡게</button>
+        </nav>
+      </header>
+      <main>
+<article>
+<header class="row sec art-head">
+  <div class="key"><time>2020.10.28</time><span class="tags"><a href="../index.html#code">코드</a></span></div>
+  <h1>움직이는가 움직이지 않는가</h1>
+</header>
+<div class="row">
+  <div class="key"></div>
+  <div class="prose">
 <div>
 20년 전에, 아니 그렇게 까지는 오래 된 것 같지는 않고 아마도 한 17년 정도 전에 은행 계정계 시스템을 유닉스 환경에서 다시 구축하는 프로젝트에 참여했었다.<br />
 그때는 소위 Mission critical 한 시스템은 IBM 메인 프레임을 쓰는 것이 당연한 시절이었고, 특히 보수적이기로 소문난 금융권에서 핵심 비즈니스인 수신과 여신을 유닉스 기반의 서버로 migration 한다는 결정은 그야말로 그 당시에는 전인 미답, 최 첨단의 선진적 시도였다.<br />
@@ -117,23 +96,35 @@ a 는 0.1 이고 b 는 0.2 다. 합을 구하면 0.3 이라야 하고 차는 0.1
     <li>아마 그때 부터 분수를 표현할 수치 표현형을 만들고 싶다는 생각을 했었던 것 같다. <a href="article-181.html">누구든 ... 은전 한 닢</a> 을 참고하자</li>
   </ul>
 </div>
-      </div>
-      <!-- Giscus Comments Widget -->
-      <div class="giscus-comments-container">
-        <div class="giscus"></div>
-      </div>
-      <hr />
-      <div class="navigator">
-<span class="nav-prev"><a href="article-75.html">&larr; 이전 글: 누구든 마음 한 편엔 '은전 한 닢'을 가지고 싶은 법이다.</a></span>
-<span class="nav-next"><a href="article-77.html">다음 글: 소리로 사람을 즐겁게 하는 것은 &rarr;</a></span>
-      </div>
-    </div>
-    <div class="footer">
-      
+
+  </div>
+</div>
+</article>
+<div class="end">
+<div class="row top sec">
+  <div class="key">댓글</div>
+  <div class="giscus"></div>
+</div>
+<div class="row sec">
+  <div class="key">이전 글</div>
+  <a href="article-75.html">누구든 마음 한 편엔 '은전 한 닢'을 가지고 싶은 법이다.</a>
+</div>
+<div class="row sec">
+  <div class="key">다음 글</div>
+  <a href="article-77.html">소리로 사람을 즐겁게 하는 것은</a>
+</div>
+
+</div>
+
+      </main>
+      <footer class="row sec foot">
+        <div class="key"></div>
+        <div><a href="../feed.xml">RSS</a><a href="https://github.com/heetakchoi">GitHub</a></div>
+      </footer>
     </div>
     <div id="lightbox" class="lightbox-overlay">
-      <button class="lightbox-close" id="lightboxClose">&times;</button>
-      <img class="lightbox-img" id="lightboxImg" src="" alt="Zoomed Image">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="닫기">&times;</button>
+      <img class="lightbox-img" id="lightboxImg" alt="">
     </div>
   </body>
 </html>

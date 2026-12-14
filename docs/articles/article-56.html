@@ -1,62 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
   <head>
-    <title>
-어-눌함 - 뷔퐁의 바늘 문제
-    </title>
-<script src="../script.js"></script>
-<script src="../blog-core.js"></script>
-<link rel="stylesheet" href="../style.css" />
-    <meta name="description" content="뷔퐁의 바늘 문제 2015.06.17 #숫자 나머지 반은 어떻게 생각할까 에 뷔퐁의 바늘 문제가 소개되어 있다. 일정한 너비 마다 무한히 긴 서로 평행한 직선들이 있다고 가정한다. (감옥의 창살을 생각하자) 너비와 같은 길이의 바늘을 떨어뜨릴 때 직선에 닿을 확률..." />
-    <meta property="og:title" content="어-눌함 - 뷔퐁의 바늘 문제" />
-    <meta property="og:description" content="뷔퐁의 바늘 문제 2015.06.17 #숫자 나머지 반은 어떻게 생각할까 에 뷔퐁의 바늘 문제가 소개되어 있다. 일정한 너비 마다 무한히 긴 서로 평행한 직선들이 있다고 가정한다. (감옥의 창살을 생각하자) 너비와 같은 길이의 바늘을 떨어뜨릴 때 직선에 닿을 확률..." />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>어눌함 - 뷔퐁의 바늘 문제</title>
+    <meta name="description" content="나머지 반은 어떻게 생각할까 에 뷔퐁의 바늘 문제가 소개되어 있다. 일정한 너비 마다 무한히 긴 서로 평행한 직선들이 있다고 가정한다. (감옥의 창살을 생각하자) 너비와 같은 길이의 바늘을 떨어뜨릴 때 직선에 닿을 확률은 얼마인가 란 문제이다. 물론 책에는 우아하..." />
+    <meta property="og:title" content="어눌함 - 뷔퐁의 바늘 문제" />
+    <meta property="og:description" content="나머지 반은 어떻게 생각할까 에 뷔퐁의 바늘 문제가 소개되어 있다. 일정한 너비 마다 무한히 긴 서로 평행한 직선들이 있다고 가정한다. (감옥의 창살을 생각하자) 너비와 같은 길이의 바늘을 떨어뜨릴 때 직선에 닿을 확률은 얼마인가 란 문제이다. 물론 책에는 우아하..." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://heetakchoi.github.io/articles/article-56.html" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta charset="UTF-8">
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../blog-core.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="alternate" type="application/rss+xml" title="어눌함" href="../feed.xml" />
     <link rel="shortcut icon" href="/favicon.ico"/>
   </head>
   <body>
-    <div class="scroll-progress-container">
-      <div class="scroll-progress-bar" id="scrollProgress"></div>
-    </div>
-    <div class="header">
-      <h1>어-눌함</h1>
-      <ul>
-	<li>
-<a href="../index.html">Home</a>
-	</li>
-	<li>
-<a href="../articles/index.html">Articles</a>
-	</li>
-	<li>
-<a href="../books/index.html">Books</a>
-	</li>
-	<li>
-<a href="../sf.html">SF</a>
-	</li>
-	<li>
-<a href="../info.html">Info</a>
-	</li>
-	<li>
-	  <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle Dark Mode" title="다크 모드 토글">☀️</button>
-	</li>
-      </ul>
-    </div>
-    <div class="main">
-      <div class="navigator">
-<span class="nav-prev"><a href="article-55.html">&larr; 이전 글: 러시아 페인트공 알고리즘</a></span>
-<span class="nav-next"><a href="article-57.html">다음 글: 사람은 어느만큼의 땅이 필요한가 &rarr;</a></span>
-      </div>
-      <hr />
-      <div class="article">
-<div>
-  <h2>뷔퐁의 바늘 문제</h2>
-  <h5>2015.06.17</h5>
-<div class="tags"><a href="tag-number.html">#숫자</a></div>
-
-</div>
+    <div class="page">
+      <header class="site row">
+        <a class="title" href="../index.html">어눌함</a>
+        <nav>
+          <a href="../index.html" aria-current="page">글</a>
+          <a href="../books/index.html">책</a>
+          <a href="../info.html">소개</a>
+          <button id="themeToggle" class="textbtn" type="button">어둡게</button>
+        </nav>
+      </header>
+      <main>
+<article>
+<header class="row sec art-head">
+  <div class="key"><time>2015.06.17</time><span class="tags"><a href="../index.html#number">숫자</a></span></div>
+  <h1>뷔퐁의 바늘 문제</h1>
+</header>
+<div class="row">
+  <div class="key"></div>
+  <div class="prose">
 <div>
 <a href="http://m.yes24.com/Goods/Detail/415666?scode=032&ozsrank=1">나머지 반은 어떻게 생각할까</a> 에 뷔퐁의 바늘 문제가 소개되어 있다.
   <blockquote>
@@ -83,23 +62,35 @@
 \(arc cos\) 적분이 끼여들어가긴 했지만 책에서 제시된 직관적인 증명 보다 내 눈에는 이 방식이 더 단순하게 보인다.<br />
 <img src="../img/noodle3.jpg" />
 </div>
-      </div>
-      <!-- Giscus Comments Widget -->
-      <div class="giscus-comments-container">
-        <div class="giscus"></div>
-      </div>
-      <hr />
-      <div class="navigator">
-<span class="nav-prev"><a href="article-55.html">&larr; 이전 글: 러시아 페인트공 알고리즘</a></span>
-<span class="nav-next"><a href="article-57.html">다음 글: 사람은 어느만큼의 땅이 필요한가 &rarr;</a></span>
-      </div>
-    </div>
-    <div class="footer">
-      
+
+  </div>
+</div>
+</article>
+<div class="end">
+<div class="row top sec">
+  <div class="key">댓글</div>
+  <div class="giscus"></div>
+</div>
+<div class="row sec">
+  <div class="key">이전 글</div>
+  <a href="article-55.html">러시아 페인트공 알고리즘</a>
+</div>
+<div class="row sec">
+  <div class="key">다음 글</div>
+  <a href="article-57.html">사람은 어느만큼의 땅이 필요한가</a>
+</div>
+
+</div>
+
+      </main>
+      <footer class="row sec foot">
+        <div class="key"></div>
+        <div><a href="../feed.xml">RSS</a><a href="https://github.com/heetakchoi">GitHub</a></div>
+      </footer>
     </div>
     <div id="lightbox" class="lightbox-overlay">
-      <button class="lightbox-close" id="lightboxClose">&times;</button>
-      <img class="lightbox-img" id="lightboxImg" src="" alt="Zoomed Image">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="닫기">&times;</button>
+      <img class="lightbox-img" id="lightboxImg" alt="">
     </div>
   </body>
 </html>
