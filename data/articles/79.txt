@@ -7,11 +7,11 @@ tags. 코드
 <img src="../img/http.jpg" />
 처럼 뭔가 모자란 듯한 모습이 되어 버렸다. 그렇다고 서버 호스팅으로 사이트를 재 구축해서 SSL 인증서를 추가하는 건 개인 만족을 위해 너무 거창한 짓을 벌인다 싶어 github page 로 이전하는 것으로 타협을 보았다.
 
-Github Page 에 블로깅을 가능하게 해 준다는 Jekyll 이라는 것 잠시 봤는데 결국은 markdown 으로 글을 작성하면 static 한 html로 바꿔 github page 에 추가해 주는 것이었고 이걸로 해 볼까 하다가 이게 ruby로 작성되어 있고 사용하려면 ruby 를 local에 깔아야 한다는 것을 알고서는 쿨하게 접었다. 사람은 비합리적이다. <a href="article-98.html">10년도 넘은 경험</a>이 현재의 행동을 제약한다.
+Github Page 에 블로깅을 가능하게 해 준다는 Jekyll 이라는 것 잠시 봤는데 결국은 markdown 으로 글을 작성하면 static 한 html로 바꿔 github page 에 추가해 주는 것이었고 이걸로 해 볼까 하다가 이게 ruby로 작성되어 있고 사용하려면 ruby 를 local에 깔아야 한다는 것을 알고서는 쿨하게 접었다. 사람은 비합리적이다. <a href="article-9.html">10년도 넘은 경험</a>이 현재의 행동을 제약한다.
 
 이런 저런 생각을 좀 하다가 <span class="x">대체 휴일이 3일 연휴를 만드는 바람에</span> 내가 하는 결정이 다 그러하듯, 결론은 <span class="x">일본을 공격한다</span> 없으면 그냥 만든다 가 되어버려 홀린 듯 몇몇 태그를 지원하는 마크업 생성기를 만들기 시작했고 그 결과 <a href="https://github.com/heetakchoi/volken/blob/develop/lib/Volken/Mark.pm">Volken::Mark</a> 이 되었습니다. ㅇ.ㅇ
 <img src="../img/grammar.jpg" />
-예를 들어 <a href="info.html">Info</a>는 아래와 같이 구성할 수 있다.
+예를 들어 <a href="../info.html">Info</a>는 아래와 같이 구성할 수 있다.
 <pre>
 &lt;div style="text-align: center;" &gt;
 &lt;img class="s_img" src="img/최희탁.jpg" /&gt;
