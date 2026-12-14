@@ -567,3 +567,13 @@ a:hover {
 .tag-nav-front {
     margin: 0;
 }
+
+/* ── 첫 화면 목록은 줄 높이를 조금 낮춘다 ── */
+.archive-list-front .archive-item {
+    padding: 8px 0;
+}
+@media (max-width: 600px) {
+    .archive-list-front .archive-item {
+        padding: 10px 0;
+    }
+}

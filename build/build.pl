@@ -340,7 +340,7 @@ my $indexcontent = $mark->get_html();
     my $recent = sub {
         my ($n) = @_;
         $n = scalar(@article_meta_list) if $n > scalar(@article_meta_list);
-        return archive_list_html("article", [ @article_meta_list[0 .. $n - 1] ], "articles/");
+        return archive_list_html("article", [ @article_meta_list[0 .. $n - 1] ], "articles/", "archive-list-front");
     };
     my $featured = sub {
         my ($srno_list) = @_;
@@ -355,13 +355,13 @@ my $indexcontent = $mark->get_html();
             my ($name, $slug) = @$def;
             next unless $group{$name};
             $html .= sprintf "<h3><a href=\"articles/tag-%s.html\">%s</a></h3>\n", $slug, $name;
-            $html .= archive_list_html("article", $group{$name}, "articles/");
+            $html .= archive_list_html("article", $group{$name}, "articles/", "archive-list-front");
         }
         return $html;
     };
     my $sf_count = grep { /^h3\.\s/ } get_array_from_file("../data/sf.txt");
     my $books = sub {
-        return archive_list_html("book", \@book_meta_list, "books/")
+        return archive_list_html("book", \@book_meta_list, "books/", "archive-list-front")
             . sprintf("<div class=\"more\"><a href=\"sf.html\">SF, Fantasy 소설 목록 %d권 &rarr;</a></div>\n", $sf_count);
     };
     $indexcontent =~ s{__TAGS__(?:<br />)?}{tag_nav_html(undef, "articles/", "tag-nav-front")}ge;
@@ -585,10 +585,12 @@ sub tag_nav_html {
 }
 
 # 글 목록 <ul>. $kind 는 "article" 또는 "book", $prefix 는 링크 앞에 붙일 경로(예: "articles/").
+# $extra_class 를 주면 <ul> 에 클래스를 덧붙인다(예: 첫 화면의 "archive-list-front").
 sub archive_list_html {
-    my ($kind, $items, $prefix) = @_;
+    my ($kind, $items, $prefix, $extra_class) = @_;
     $prefix //= "";
-    my $html = "<ul class=\"archive-list\">\n";
+    my $class = $extra_class ? "archive-list $extra_class" : "archive-list";
+    my $html = "<ul class=\"$class\">\n";
     foreach my $item (@$items) {
         $html .= "  <li class=\"archive-item\">\n";
         $html .= sprintf "    <div class=\"archive-title\"><a href=\"%s%s-%d.html\">%s</a></div>\n", $prefix, $kind, $item->{srno}, $item->{title};
